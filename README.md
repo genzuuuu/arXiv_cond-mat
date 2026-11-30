@@ -1,101 +1,45 @@
 ### Daily arXiv Condensed Matter Digest
-  - **Generated at** 2026-11-26T15:01:36.486090
-  - **arXiv update** 2026-11-26T05:00:00
+  - **Generated at** 2026-11-30T16:48:43.293455
+  - **arXiv update** 2026-11-30T05:00:00
   - **Demo** [Daily arXiv Condensed Matter Digest](https://genzuuuu.github.io/arXiv_cond-mat/)
   - **Source** [GitHub repo](https://github.com/genzuuuu/arXiv_cond-mat/)
 
-# Today's arXiv Condensed Matter Physics: Key Advances
+# Today's arXiv Condensed Matter Physics — Key Advances
 
-The day's submissions cluster around a few clear themes: unconventional superconductivity and pairing, altermagnetism and spin transport, quantum geometry, machine-learned potentials and automated workflows, topological and driven quantum matter, and soft/active matter.
+## Topological & Flat-Band Systems
 
-## Unconventional Superconductivity & Pairing
+Several papers push on how topology survives (or is created by) disorder, geometry, and interactions. A quasiperiodic potential in the Haldane model is shown to *reverse* the Chern number via confinement onto "weak potential lines," a phase absent in both clean and randomly disordered systems ([Reversing the Chern Number with Quasiperiodic Disorder](https://arxiv.org/abs/2611.37531)). Stacking faults in rhombohedral graphite are recast as designer defects that host localized topological interface states in the bulk ([Defect-induced topological interface states in rhombohedral graphite](https://arxiv.org/abs/2611.35971)). Periodically gated monolayer graphene is predicted to host flat "flower orbital" bands that realize both Falicov-Kimball and topological heavy-fermion models depending on orbital angular momentum ([Flower Orbitals in Graphene](https://arxiv.org/abs/2611.35083)). A new exact flat-band construction on hypergraphs and cell complexes ties macroscopic degeneracies to the Euler characteristic ([New class of exact flat bands](https://arxiv.org/abs/2607.22831)), and flat-band immobility is classified through a "Carrollian" symmetry hierarchy ([Carrollian Flat Bands](https://arxiv.org/abs/2611.37069)).
 
-A DMRG study shows robust pairing in a four-flavor t–J_A model even at infinite Hubbard U, driven by phonon-mediated anti-Hund's coupling — with Cooper pairs living on bonds rather than from direct attraction, pointing to a strongly coupled superconductor beyond BCS and possible relevance to magic-angle graphene — [Pairing from anti-Hund's coupling under infinite Hubbard repulsion](https://arxiv.org/abs/2611.33286).
+In fractional Chern insulators, laser-addressed dipolar Rydberg arrays are predicted to realize ν=1/2 FCIs with tunable synthetic flux ([Fractional Chern Insulators in Laser-Addressed Dipolar Rydberg Atom Arrays](https://arxiv.org/abs/2611.35057)), while a topologically trivial band at ν=1/3 is shown to support an exact FCI ground state and a fractionalized Fermi liquid upon doping ([Mixed-valence fractional Chern insulators](https://arxiv.org/abs/2611.37958)). Entanglement renormalization converges Chern insulators to fixed points ([Chern Insulators as Fixed Points of Entanglement Renormalization](https://arxiv.org/abs/2611.37788)).
 
-A minimal mechanism explains spontaneous time-reversal-symmetry breaking in multiband systems proximity-coupled to a conventional s-wave superconductor, including reentrant phase diagrams, suggesting engineered nonreciprocal transport without magnetic fields — [Spontaneous Time-Reversal-Symmetry-Breaking State in Proximity-Induced Superconductivity](https://arxiv.org/abs/2611.33288).
+Altermagnetism remains a major theme: a review covers symmetry, microscopy and spectroscopy signatures ([Symmetry, microscopy and spectroscopy signatures of altermagnetism](https://arxiv.org/abs/2506.22860)) and a perspective covers device prospects ([Altermagnetic spintronics](https://arxiv.org/abs/2508.09748)). New work traces altermagnetic spin splitting through the Slater–Mott crossover with DMFT ([Altermagnetic spin splitting across the Slater-Mott crossover](https://arxiv.org/abs/2611.35336)), shows ferroelastic switching controls ultrafast spin dynamics in 2D V2STeO ([Ferroelasticity-Controlled Ultrafast Spin Dynamics](https://arxiv.org/abs/2611.35611)), and proposes inhomogeneous altermagnetic Josephson interlayers for field-free spin-polarized supercurrents ([Spin-polarized Josephson current](https://arxiv.org/abs/2605.02140)).
 
-In underdoped cuprates, a momentum-space t–J analysis shows a "Cooper surface" instability in a nodal Bose metal, where an arbitrarily weak attraction stabilizes a nodal d-wave superconductor — [Superconductivity from a Cooper surface instability in a nodal Bose metal](https://arxiv.org/abs/2611.33803).
+## Superconductivity & Pairing
 
-ARPES reveals periodic modulations reminiscent of cuprate "hot spots" in doped bismuthates, consistent with electrons coupling to fluctuating density waves from residual bipolarons — [Spectroscopic Signatures of Polaronic Density Wave Fluctuations in Superconducting Bismuthates](https://arxiv.org/abs/2611.33422).
+Bilayer nickelates feature prominently. A "superconducting half-dome" is mapped as a function of oxygen stoichiometry in strained films ([Superconducting half-dome in bilayer nickelates](https://arxiv.org/abs/2603.12196)); polar checkerboard charge order is resolved in La₃Ni₂O₇ ([Polar, checkerboard charge order](https://arxiv.org/abs/2603.25119)); an orbital-selective diagonal-gap test explains the nodeless gap seen by ARPES/STM ([Orbital-Selective Diagonal-Gap Test](https://arxiv.org/abs/2606.29470)); and Ba substitution is proposed to stabilize ambient-pressure s± superconductivity ([Theoretical exploration of ambient-pressure superconductivity](https://arxiv.org/abs/2611.17709)).
 
-A Berry-connection framework reinterprets U(1) gauge invariance and identifies dissipation-free states as superconducting, addressing longstanding theory–experiment disagreements while retaining BCS results — [Superconductivity from the Berry connection from many-electron wave functions](https://arxiv.org/abs/2611.33723).
+For UTe₂, two reconstructed surfaces show contrasting gap behavior, with Y-shaped vortices and zero-bias peaks at step edges ([Surface-dependent superconductivity and zero-energy end states](https://arxiv.org/abs/2611.36078)). A metastable cubic MH₄ family is predicted to superconduct at ambient pressure up to 133 K ([Predicted high-Tc superconductivity above 130 K](https://arxiv.org/abs/2511.04222)). Reentrant superconductivity under compressive stress in SrTiO₃ micropillars is reported ([Reentrant Superconductivity in Strontium Titanate Micropillars](https://arxiv.org/abs/2611.36638)), and the low-temperature anomalies of SrTiO₃ are unified via an acousto-roto-polar roton instability ([Roton-Based Unified Origin](https://arxiv.org/abs/2611.37494)). A theory of "shielded order" explains how subdominant superconductivity can inherit high Tc from a dominant spin-density-wave state with phase disorder ([Shielded order](https://arxiv.org/abs/2611.37430)).
 
-High-throughput DFT predicts metastable cubic MH₄ compounds (notably PdH₄ at 133 K) superconducting above liquid nitrogen at ambient pressure — [Predicted high-Tc superconductivity above 130 K in metastable cubic MH4 compounds at ambient pressure](https://arxiv.org/abs/2511.04222).
+Interferometric measurement of a quantized rank-2 twist invariant is demonstrated on IBM Heron processors across the J1–J2 chain dimerization transition ([Interferometric measurement of a quantized rank-2 twist invariant](https://arxiv.org/abs/2611.35342)).
 
-A 1D model of a quantum critical point shows bosonic non-Gaussianity as a resource, with QRE scaling revealing hidden-order and Ising-type transitions — [Bosonic Magic Resources at Quantum Criticality](https://arxiv.org/abs/2611.33306).
+## Quantum Simulation, Quantum Information & Quantum Thermodynamics
 
-## Altermagnetism & Spin Transport
+A trapped-ion experiment computes the real-frequency spectral function and self-energy of an Fe-heme impurity model via QSCI/SQD ([Quantum impurity solver for DFT+DMFT](https://arxiv.org/abs/2611.36816)). Quantum revivals in a non-Hermitian PXP lattice gauge theory are mapped exactly to the Hermitian model, with revival deficits shrinking as e^(−2g) ([Non-Hermiticity-Enhanced Quantum Revivals](https://arxiv.org/abs/2512.24418)). Mid-circuit measurements on a superconducting processor reveal glassy dynamical heterogeneity in a Floquet-East model ([Glassy dynamics with softened kinetic constraints](https://arxiv.org/abs/2608.19335)). Tensor networks sidestep the sign problem for Z₂ gauge theory with dynamical fermions at finite density, identifying string breaking ([Sidestepping the Sign Problem with Tensor Networks](https://arxiv.org/abs/2611.35237)).
 
-A continuum theory plus LLG simulations establish altermagnetic insulators (notably La₂O₃FeMnSe₂) as platforms for low-dissipation magnon spin superfluidity, with anisotropic decay tied to interfacial spin-mixing conductance — [Spin superfluid transport of magnons in altermagnetic insulators](https://arxiv.org/abs/2611.33294).
+On the thermodynamics side, conditional thermal states are prepared on IonQ hardware and shown to beat ordinary thermal states in thermometry ([NISQ Preparation of Conditional Thermal States](https://arxiv.org/abs/2611.33461)); Planckian bounds on thermalization are derived for strongly coupled open systems ([Planckian bounds on thermalization times](https://arxiv.org/abs/2611.34401)); and charge-locked ergotropy is analyzed in a Josephson-coupled quantum battery ([Charge-locked ergotropy](https://arxiv.org/abs/2611.36396)). A modular collision model reproduces homodyne/heterodyne readout and uncovers a fundamental state-dependent assignment error ([Modular linear-optics collision model](https://arxiv.org/abs/2611.37862)), and a Poincaré Vision Transformer is trained to extract physics from Poincaré maps ([Poincaré Vision Transformer](https://arxiv.org/abs/2611.36115)).
 
-First-principles calculations plus a Landau framework show quantum geometry imprints Néel order on magneto-optical response in MnTe, with twofold (quantum metric) and threefold (Berry curvature) signatures — [Quantum Geometric Origin of Néel-Order-Driven Magneto-Optical Response in MnTe](https://arxiv.org/abs/2611.34076).
+## Strongly Correlated Electrons & Magnetism
 
-A geometric orbital-torque mechanism produces spin-dependent transverse shifts in altermagnet reflection, yielding intrinsic spatial spin separation without spin-orbit coupling — [Transverse Shifts Driven by Geometric Orbital Torque in Altermagnets](https://arxiv.org/abs/2611.34665).
+DMFT and model studies clarify several long-standing debates: Sr₂IrO₄ and Ba₂IrO₄ are placed in a cooperative Slater–Mott regime identifiable by a two-peak optical conductivity ([Where Slater meets Mott](https://arxiv.org/abs/2610.33196)); the 4d/5d magnetism of two-dimensional lanthanides is surveyed in high-throughput DFT ([Interplay of Electronic Correlations and Magnetism](https://arxiv.org/abs/2611.37449)); and the uniform kagome Heisenberg model is tested against high-field and magnetocaloric data for Cd-kapellasite and YCu₃(OH)₆.₅Br₂.₅ ([Adiabatic magnetization and the magnetocaloric effect](https://arxiv.org/abs/2611.35526)). A four-state Potts model explains the 93 K transition in Nb₄Se₄I₄ ([A Four-State Potts Model in Nb₄Se₄I₄](https://arxiv.org/abs/2611.35075)), and Cr doping is shown to tune and suppress the incommensurate phase of Mn₃Sn while cutting switching fields by an order of magnitude ([Magnetic phase evolution and Hall effect modulation](https://arxiv.org/abs/2611.36015)). Magnetization reconstruction from Ising configurations is benchmarked with RBMs ([Data-driven assessment of spectral modes](https://arxiv.org/abs/2611.37433)).
 
-A machine-learning renormalization approach models disordered spin-fermion systems, showing altermagnetism persists to ~25% Sb doping in MnTe with disorder broadening controlling spin selectivity — [Machine-Learning Spin-Fermion Models for Strongly Disordered Magnets: Sb-Doped MnTe](https://arxiv.org/abs/2611.33544).
+## Phononics, Thermal Transport & Fluctuating Hydrodynamics
 
-## Quantum Geometry, Phonons & Electronic Structure
+Molecular dynamics with laser forces reproduces nonlinear phononics in LiNbO₃, diamond and SrTiO₃ ([Nonlinear phononics through molecular dynamics simulations](https://arxiv.org/abs/2611.35171)). Acoustic plasmons in Sr₂RuO₄ are attributed to short-range Coulomb/local-field effects rather than strong correlations ([Two types of acoustic plasmons](https://arxiv.org/abs/2611.35196)). A minimal-set non-diagonal supercell algorithm makes dense-q-grid frozen-phonon calculations tractable ([Frozen Phonons on Dense q-Grids](https://arxiv.org/abs/2611.34638)), and a compact tensor representation compresses electron-phonon data by 2–3 orders of magnitude ([A Compact Tensor Representation](https://arxiv.org/abs/2611.36608)). Phonon skew scattering via orbital magnetization is proposed as a mechanism for the thermal Hall effect ([Thermal Hall effect via orbital magnetization](https://arxiv.org/abs/2507.22436)). Fluctuating hydrodynamics shows nonequilibrium long-range correlations contribute only O(1) mutual information for d ≤ 4 ([Mutual information in fluctuating hydrodynamics](https://arxiv.org/abs/2611.37904)). An apparent transition to nonlocal macroscopic conduction in chalcogenide/YBCO devices is reported, attributed to hydrodynamic momentum conservation ([Observation of Macroscopic Nonlocal Voltage](https://arxiv.org/abs/2507.06548)).
 
-First-principles work on >100 compounds links the momentum-space quantum metric to phonon softening, offering a unified geometric interpretation of bond delocalization — [Quantum Metric Connects Bond Delocalization to Phonon Softening](https://arxiv.org/abs/2611.34118).
+## Soft & Active Matter, Rheology, and Biophysics
 
-Sliding antiferroelectric order plus strain in four-layer MoS₂ realizes a quantum-metric-driven nonlinear valley Hall effect under preserved P and T symmetries, with reversible electrical control — [Tunable quantum metric driven nonlinear valley Hall effect in the PT-symmetric sliding antiferroelectric MoS2](https://arxiv.org/abs/2611.34116).
+Ionic superlubricity in twisted intercalated bilayers predicts >2 orders of magnitude conductivity gain ([Ionic superlubricity in intercalated bilayers](https://arxiv.org/abs/2611.36148)). Clogging is shown to be governed by local rigidity, with minimum particle count scaling quadratically or linearly with arch size depending on friction ([Shape and friction govern clogging through local rigidity](https://arxiv.org/abs/2611.36606)). Dynamic associations produce shear banding in soft particle glasses ([Shear-Banding Driven by Dynamic Associations](https://arxiv.org/abs/2611.36270)). Stealthy hyperuniform collagen arrays are identified as the origin of structural color in bird skin ([Stealthy Hyperuniform Collagen Arrays](https://arxiv.org/abs/2611.35255)). A two-state equation of state finds only ~55% of the surface-tension anomaly propagates to oil-water interfaces ([Does the surface-tension anomaly reach the oil-water interface?](https://arxiv.org/abs/2611.37004)). Microgel simulations resolve pollutant uptake thresholds and thermocontrolled drug release ([The effect of the microgel internal structure](https://arxiv.org/abs/2611.37212)).
 
-Exact recurrence relations give high-order spectral moments for polarons with arbitrary linear e–ph coupling, enabling cheap spectral reconstruction and revealing where the self-consistent Born approximation fails — [Exact high-order spectral moments and moment-based reconstruction of polaron spectra](https://arxiv.org/abs/2611.33431).
+## Machine Learning for Materials & Electronic Structure
 
-A fixed pseudo-atomic orbital basis (PAOFLOW) captures the e–ph vertex without manual tuning, validated on lead and silicon for superconductivity, transport, and spectroscopy — [Electron–phonon interactions in a pseudo-atomic orbital basis](https://arxiv.org/abs/2611.33473).
-
-## Computational Methods & Machine Learning
-
-An equivariant message-passing potential family balances speed and zero-shot accuracy, running MD up to ~10³× faster than MACE and reaching F1 0.91 on Matbench Discovery — [ILMlip: fast and universal machine-learning interatomic potentials](https://arxiv.org/abs/2611.33538).
-
-A GPU reformulation of three-phonon scattering with linear tetrahedron integration accelerates thermal-conductivity calculations up to 41× over CPU — [Phono3GPU: GPU-Accelerated Linear Tetrahedron Integration for Phonon Thermal Transport](https://arxiv.org/abs/2611.33912).
-
-An open-source code computes e–ph matrix elements from Quantum ESPRESSO output with gauge-consistent interfaces to Yambo for exciton–phonon workflows — [LetzElPhC: an electron-phonon code for efficient exciton-phonon workflows](https://arxiv.org/abs/2611.34500).
-
-A symmetry-aware algorithm minimizes the number of supercells needed for frozen-phonon calculations on dense q-grids, with a proof of optimality — [Frozen Phonons on Dense q-Grids Using Set Covers](https://arxiv.org/abs/2611.34638).
-
-Foundation MLIPs reproduce metallic-glass structure and properties at near-first-principles accuracy, with pre-training diversity mattering more than fine-tuning — [Foundation interatomic potentials capture structural disorder in metallic glasses](https://arxiv.org/abs/2611.34156).
-
-A benchmark of 94 computational-materials tasks shows LLM agents can complete individual research steps (62.8–97.9% pass), with scientific errors outweighing software errors — [CompMat-Bench: Benchmarking AI Agents for Computational Materials Science](https://arxiv.org/abs/2610.00636).
-
-## Topological, Driven & Quantum-Information Matter
-
-Large-scale quantum-centric simulations map saturated ferromagnetism beyond the flat-band limit, finding a transition near U ≈ 2W in a decorated square lattice — [Quantum-centric assessment of saturated ferromagnetism beyond the flat-band limit](https://arxiv.org/abs/2611.34204).
-
-A one-band, interaction-only plaquette model on the square lattice hosts a fractional Chern insulator with Hall conductance −2e²/3h, tracing FQH order to topology in the two-particle sector — [Fractional Chern Insulator in a Finite-Range One-Band Model](https://arxiv.org/abs/2611.34255).
-
-Strong correlations in a moiré TMD bilayer produce an emergent Chern metal with a non-quantized anomalous Hall response, offering a purely electronic route to dissipative anomalous Hall states — [Emergent Chern metal in strongly correlated moiré bilayers](https://arxiv.org/abs/2611.34780).
-
-An exact calculation shows a Werner state on C⁸⊗C⁸ is bound entangled despite negative partial transpose, implying distillable entanglement is neither additive nor convex — [Bound Entanglement with Negative Partial Transpose Exists](https://arxiv.org/abs/2611.34921).
-
-A non-perturbative treatment resolves Luttinger's theorem violations as a zero-frequency boundary term, tying the Luttinger integral to a topological invariant of the Luttinger–Ward functional — [Non-Perturbative Resolution of Luttinger's Theorem Violations in Strongly Correlated Systems](https://arxiv.org/abs/2611.07933).
-
-A data-enhanced projective QMC method uses Rydberg-atom measurements to pretrain guiding wavefunctions, reducing finite-population effects and cost — [Data-enhanced self-learning projective quantum Monte Carlo with Rydberg-atom measurements](https://arxiv.org/abs/2611.34636).
-
-## Devices, Materials & Spectroscopy
-
-Wafer-scale β-In₂Se₃ is identified as ferroelectric down to bilayers (~1.9 nm), with 2-inch MOCVD films showing <5% switching-voltage spread and 10⁷-cycle endurance — [Unveiling ferroelectricity in wafer-scale beta-phase In2Se3](https://arxiv.org/abs/2611.33405).
-
-Interfacial charge-order coupling in CrOCl/monolayer graphene enables quantum Hall resistance standards at 50 K with 23 ppb uncertainty — [Toward a quantum resistance standard above liquid nitrogen temperature](https://arxiv.org/abs/2611.34069).
-
-A relativistic theory shows electron exchange in magnon EELS produces spin-dependent interference and left-right asymmetry, probing magnon angular momentum at the nanoscale — [Electron exchange matters in electron spectroscopy](https://arxiv.org/abs/2611.33637).
-
-A double-group equivariant graph neural network learns spin-crossover potential energy surfaces from geometry alone, cutting energy MAE by 37–44% versus a larger magnetic MACE baseline — [SCO-Hyper-Meta-Double-GroupNN](https://arxiv.org/abs/2611.34547).
-
-First-principles spin-vibronic modeling reproduces the hidden quadrupolar and canted magnetic phases of Ba₂MgReO₆, supporting spin-vibronic order in 5d¹ double perovskites — [Spin-vibronic order in Ba2MgReO6](https://arxiv.org/abs/2611.33814).
-
-An all-electron Bethe–Salpeter implementation exploiting crystal symmetries block-diagonalizes the Hamiltonian, giving a 125-fold speedup for Si and improved exciton binding energies — [Efficient all-electron Bethe-Salpeter implementation using crystal symmetries](https://arxiv.org/abs/2603.24860).
-
-## Soft, Active & Statistical Matter
-
-Osmotic-pressure control reveals that dense emulsions collapse onto a single power-law divergence like granular suspensions, yielding parameter-free constitutive relations — [Soft Matter, Hard Rules: Emulsions Follow the Laws of Granular Suspension Rheology](https://arxiv.org/abs/2611.33526).
-
-A kinetic theory derives odd viscosity self-consistently in active chiral films (e.g., bacterial carpets), showing saturation of transverse traction at strong shear — [Emergent odd response in active chiral films](https://arxiv.org/abs/2607.17717).
-
-A viscoelastic two-phase drop model shows elasticity converts continuous symmetry breaking into a snap-through transition, giving a critical volume fraction for gastruloid symmetry breaking — [Snap-Through Symmetry Breaking in Multicellular Aggregates](https://arxiv.org/abs/2611.32832).
-
-Experiments and theory show heavy spinning sheets pass through draped, flat, and whirling states with retrograde wave patterns, mapped in a three-dimensional phase diagram — [Dancing dervishes, spinning skirts and whirling waves](https://arxiv.org/abs/2611.33429).
-
-A geometric framework in the plane of normalized branch dissipations yields exact power–efficiency constraints for Carnot-like engines with power-law dissipation — [Geometric Formulation of Power-Efficiency Bounds in Carnot-like Engines](https://arxiv.org/abs/2605.02732).
-
-A local entropy-production field is proposed to characterize time-reversal symmetry breaking in extended systems, with correlation lengths growing near nonequilibrium transitions — [Patterns and correlations in time-reversal symmetry breaking](https://arxiv.org/abs/2611.34244).
+ML surrogates and agents are being integrated into first-principles workflows. An agentic framework reaches target electronic properties via strain engineering with independent verification ([Agentic Deep Elastic Strain Engineering](https://arxiv.org/abs/2611.35316)); a band correction pushes semilocal DFT gaps toward GW accuracy ([Band edges and d levels approaching GW accuracy](https://arxiv.org/abs/2611.35958)); neural adaptive response functions accelerate TDDFT by up to 100× ([Learning compact and transferable representations](https://arxiv.org/abs/2611.35224)); and NARF-style learned bases transfer to GW/BSE for nanoclusters and solids, enabling spectra of a 2,520-atom pigment ring. A compact tensor representation and GPU-streaming frameworks extend charge-aware MLIPs to 100M+ atoms ([Scaling charge-aware MLMD through memory-bounded GPU streaming](https://arxiv.org/abs/2611.37665)). Diffusion models are fine-tuned with RL to generate ordered, stable superconductors ([Towards Experimentally Realizable Superconductors](https://arxiv.org/abs/2611.36615)), and a material-centered multi-agent architecture coordinates concurrent DFT campaigns ([AgenticMM](https://arxiv.org/abs/2611.29248)). For experimental infrastructure, a common control/data layer unifies JEOL and Thermo Fisher microscopes ([A common control and data layer for automated electron microscopy](https://arxiv.org/abs/2611.36623)).
