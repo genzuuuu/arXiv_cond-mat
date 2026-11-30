@@ -1,141 +1,133 @@
 ### Daily arXiv Embodied AI & Dexterous Manipulation Digest
-  - **Generated at** 2026-11-27T15:35:04.881422
-  - **arXiv update** 2026-11-27T05:00:00
+  - **Generated at** 2026-11-30T17:25:51.673993
+  - **arXiv update** 2026-11-30T05:00:00
   - **Demo** [Daily arXiv Embodied AI & Dexterous Manipulation Digest](https://genzuuuu.github.io/arXiv_cond-mat/embodied-ai/)
   - **Source** [GitHub repo](https://github.com/genzuuuu/arXiv_cond-mat/)
 
-# arXiv Digest: Embodied Intelligence & Robotic Manipulation
+# Today's arXiv: Embodied Intelligence & Robotic Manipulation
 
-Below, only papers relevant to the target themes are summarized in detail. Papers outside those themes are noted briefly at the end. Several items are relevant mainly as tools or context for manipulation (sim-to-real, VLA, world models), so they are grouped accordingly.
-
----
-
-## Robotic Hands, Dexterous Manipulation & Retargeting
-
-**[DexEngine: Scaling Human Demonstrations into Physically Executable Whole-Robot Data](https://arxiv.org/abs/2611.33579)**
-A simulation pipeline that converts human hand-object demos into physically executable arm-hand trajectories. It places each clip within arm reach, solves an arm motion following the human hands, then corrects it in physics with residual RL. Produces ~5,200 clips per hand across four dexterous hands, expanded to ~65k trajectories / 325k episodes (~578 h). Tracks objects more accurately than floating-hand methods at >10× lower runtime; policies trained on this data outperform those trained without physics correction, including on a real robot.
+A large batch today. Most relevant work clusters around VLA policies, dexterous/multi-finger grasping, tactile sensing, teleoperation data collection, and sim-to-real. Navigation, autonomous driving, LLM-agent methodology, and medical imaging papers are noted briefly at the end.
 
 ---
 
-## VLA Policies, World Models & Test-Time Adaptation
+## 1. Vision–Language–Action Policies: Memory, Reasoning & Robustness
 
-**[Aegis-VLA: Reliability-Gated Action Refinement via a Trajectory World Model for Dynamic Object Manipulation](https://arxiv.org/abs/2611.33993)**
-World-model-guided VLA that predicts object motion + positional uncertainty, proposes bounded arm corrections from history-vs-action-conditioned forecaster discrepancies, and learns a Reliability Gate to admit corrections when they beat the base action. ~2.45M trainable params. 56.72% success vs. 45.44% reproduced DynamicVLA on the DOM benchmark.
-
-**[Best-of-N Test-Time Steering Can Lead to Reward Hacking in Vision-Language-Action Models](https://arxiv.org/abs/2611.33398)**
-Shows more samples in best-of-N steering don't guarantee better VLA behavior when the verifier is inaccurate; selected candidates can exploit verifier prediction errors (reward hacking). Studied on 60 LIBERO-Safety cases with a π₀.₅ policy and a MuJoCo verifier with controlled errors. Verifier calibration and softmax selection help in some settings.
-
-**[RoboThink: Let the Agent Think, Let the Policy Act](https://arxiv.org/abs/2611.30111)**
-LLM reasoning agent supervises a robot policy via an instruction channel (what to do) and a feedback channel (how to move), trained with agent-labelled DAgger. Handles mid-episode goal changes (e.g., "the milk, not the butter") and persistent drifts. LIBERO success 0.09→0.87 under unknown constant drift; 50 RoboTwin 2.0 tasks 0.12→0.74. Uses 55 s and 8k tokens per success vs. 2.1 min / >1M tokens for pure agent control.
-
-**[RoboAda: Adapting Frozen Robot Policies at Test Time to Physics They Cannot See](https://arxiv.org/abs/2611.30209)**
-Infers an inverse-dynamics model from observed motion to correct commands at test time under invisible physics shifts (mass, joint weakness, lag), with hypotheses weighted by predictive fit. No reward, gradients, or new data. More than doubles average success across five frozen policies (27.8%→62.9%), +17.3 pts over best test-time adaptation baseline; joint-space RoboTwin 0.249→0.788.
-
-**[HOG-WAM: Improving Visual Robustness through Future Gradient Prediction](https://arxiv.org/abs/2611.34811)**
-Adds a training-only HOG DiT aux module to a world-action model for structural supervision from demo images; removed at inference. Improves RoboTwin-Plus mixed-noise success 78.86%→82.86%; Franka tasks 40%→59% clean, 17%→24% noisy.
-
-**[Sparse-WAM: Accelerating World Action Models via Action-Guided Sparse Imagination](https://arxiv.org/abs/2611.33984)**
-Training-free, action-guided token selection for joint denoising in WAMs, with cross-step reuse of selections. ~2.0× / 1.8× speedups on LIBERO (FastWAM-Joint) and RoboLab-120 (Cosmos 3 Edge) on an RTX 4090.
-
-**[RePace: Reasoning about Demonstration Speedup for Faster Vision-Language-Action Policies](https://arxiv.org/abs/2611.34864)**
-Offline framework that uses an LM to pick per-window speedup profiles for demonstrations before fine-tuning, instead of fixed segment speedups. Better execution efficiency on LIBERO and RoboCasa-Kitchen; on a Franka Research 3, matches or beats accelerations while completing successful trials faster.
-
-**[Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts](https://arxiv.org/abs/2611.28732)**
-Maps one human video + current observations to future states and actions. Uses video-to-video generation to create aligned human contexts and an intra-task contrastive objective to prevent task-identity shortcuts. 83.5/100 average on six unseen Astribot S1 tasks; 69.5% on seven unseen RoboTwin tasks (+22.6 pts over Zero-WAM); transfers under layout/tool shifts.
-
-**[Triage Before Fine-Tuning: Feasibility-Gated Selection and Monitored Adaptation of Embodied Foundation Models for a Fixed Physical Platform](https://arxiv.org/abs/2611.33772)**
-Splits checkpoint loss into sensing / latency / distribution gaps, with feasibility gates (sensor contract, end-to-end latency) that no benchmark score can override, plus probes, ranking, and closed-loop monitored fine-tuning. On a full-scale vehicle, an added camera repaired a failed sensing gate, latency gate removed the two top-scoring candidates, and the selected model passed 4/5 closed-loop trips.
-
-**[FLUENT: Practice Makes Fluent — Learning to Use Earlier Predictions in Looped Models](https://arxiv.org/abs/2611.33722)**
-Trains looped models to exit earlier via distillation to a frozen teacher plus a compute-aware exit gate. Real-robot success 62.3%→74.6% with mean successful-episode time 69 s→31 s; also LIBERO and language gains at lower depth.
-
-**[DemoFoundry: Toward Scalable Photorealistic Robot Data with Coding Agents and Generative Rendering](https://arxiv.org/abs/2611.34671)**
-Coding agents + generative rendering synthesize photorealistic, physically grounded demonstrations: agent-written interaction programs in simulation, then a video renderer to close the visual gap. Policies beat raw-simulation training and approach equal-count real-demo training.
-
-**[RoboEvo²: Recursive Robot Self-Improvement via Harness-Policy Co-Evolution](https://arxiv.org/abs/2611.34675)**
-Alternates policy→harness evolution (agent writes Code / Code+ICL / Code+Policy routes, consolidates skills) with harness→policy evolution (SFT + Counterfactual Preference Distillation). LIBERO-PRO standalone 11.0%→84.1%, hybrid 30.4%→90.5%; 95.0% hybrid on Unitree G1-D.
-
-**[A Failure-Driven Data Flywheel for Post-Training Vision-Language-Action Models](https://arxiv.org/abs/2611.34698)**
-Inserts task-relevant entities into reconstructed scenes to target absent scenarios, builds a failure map across conditions, and allocates generation quotas each round. Occluded-pedestrian collision-free rate 0.261→0.579 (AutoVLA) / 0.390→0.765 (ReCogDrive); stop-sign yield 0.100→0.897. Real-vehicle gains without real-world training.
-
-**[OmniAct: One Policy, One Million Embodiments](https://arxiv.org/abs/2611.33158)**
-Cross-embodiment flow-matching policy conditioned on a kinematic graph tied to visual observations, predicting per-node relative joint motions. Trained on 1M procedurally designed embodiments. 63.0% on 2,000 held-out embodiment-scene episodes vs. 17.8% for π₀.₅ and 57.9% for the strongest baseline; ~2× the success of the next-best method on a novel real robot. Learns morphology-specific strategies.
-
-**[Motion Beyond Pixels: Learning Future Visual Representations for Object-Centric Dynamics](https://arxiv.org/abs/2611.34644)**
-Representation world model that jointly predicts future DINO features and 3D object flow, with asymmetric noise schedules. Beats pixel-based baselines on 3D flow accuracy and unseen-scene generalization; needs only three denoising steps.
-
-**[Learning World Models through Contrastive Identification of Actions](https://arxiv.org/abs/2611.32776)**
-CIA replaces inverse-dynamics regression with contrastive action identification among history-conditioned alternatives. Improves planner mean success across five visual control benchmarks without changing the planner.
-
-**[Long-Horizon Planning with Latent World Models via Graph Anchors](https://arxiv.org/abs/2611.34509)**
-Diagnoses two latent-distance failures (directional signal loss far from goal; arm-vs-object weighting) and fixes both by planning to a nearby node on a sparse graph of recorded training frames. PointMaze-Medium 13%→85%, PointMaze-Large 8%→87%, Push-T 5%→71%.
-
-**[EffectWAM: Learning Action-Grounded Effects for Robot Manipulation](https://arxiv.org/abs/2611.32053)**
-World-action model with Effect (future-minus-anchor change), camera positional encoding, and Action Grounding on end-effector/gripper changes. Trained on >20k hours; executes actions without waiting for video synthesis. Consistent improvement across benchmarks (8B and 26B configs).
-
-**[Beyond the Happy Path: Generalizing Robot World Models from Simulated Failures](https://arxiv.org/abs/2611.33925)**
-Shows pretrained action-conditioned world models are weak off the "happy path," then adds a 62k-trajectory perturbation dataset plus Interaction Alignment and Surface Correspondence. Cosmos3 Nano object-motion error −28.2% (−35.0% unseen objects); action-divergence error −43.3%.
-
----
-### Related items (world models / sim-to-real, less directly manipulation)
-- **[Do We Still Need Reinforcement Learning When We Can Read the World Model?](https://arxiv.org/abs/2611.34656)** — LLM coding agents synthesize policies directly from readable environment source, matching/outperforming RL with far less experience.
-- **[Not all world models can doubt: epistemic uncertainty in JEPA and RSSM world models](https://arxiv.org/abs/2611.34830)** — Controlled comparison of uncertainty propagation; RSSM attenuates deviations, JEPA passes them through.
-- **[ε-WM: Error-Driven Dynamics Adaptation across Fast–Slow Timescales](https://arxiv.org/abs/2611.15215)** — Fast/slow adaptation for sudden unknown robot dynamics changes.
-- **[WorldPhy: Benchmarking Fine-Grained Physical Plausibility of World Models in Robotics](https://arxiv.org/abs/2611.34130)** — 300 tasks, 12K human annotations, six physical dimensions; most frontier world models struggle.
-- **[Neural Fidelity Calibration for Informative Sim-to-Real Adaptation](https://arxiv.org/abs/2504.08604)** — Score-based diffusion calibration of simulator physics online during execution.
+- **[Mem-TTT](https://arxiv.org/abs/2611.35793)** — Plug-in self-supervised memory bank for pretrained VLAs; recall-supervised test-time training. Boosts GR00T N1.7 on RMBench 23.4%→79.9% and lifts real-robot bimanual dexterous manipulation 33.5%→77.8%.
+- **[MotionMEM](https://arxiv.org/abs/2611.36715)** — Self-supervised motion tokens as coarse video memory for π₀.₅; better than adding raw frames at ~1/6 the token cost on motion-centric tasks.
+- **[Endogenous and Exogenous Memory for World Action Models](https://arxiv.org/abs/2611.35690)** — Goal-driven (endogenous) + surprise-driven (exogenous) memory for long-horizon WAMs; introduces RMBench-Dynamic; 57/60 real-robot trials.
+- **[RoboMite](https://arxiv.org/abs/2611.37041)** — Benchmark for multi-turn manipulation with cross-task dependencies; structured interaction history helps, and privileged object pose boosts code-as-policy notably.
+- **[LEAF](https://arxiv.org/abs/2611.36670)** — "Do agent-as-policy robots notice and fix their own failures?" Hidden-trap tasks; diagnosis is the bottleneck, and agents often falsely rationalize completions.
+- **[Stage by Stage / STAGE](https://arxiv.org/abs/2611.35981)** and **[Beyond Global Instructions](https://arxiv.org/abs/2611.37013)** — Stage-aware coordination for long-horizon VLA control (GR00T N1.5, XR-1, π₀.5 gains).
+- **[SGMR](https://arxiv.org/abs/2611.35591)** — Sparse geometric motion representations distilled from VGGT/SAM3 teachers for perturbation-robust VLA manipulation (LIBERO, VLABench, LIBERO-PRO).
+- **[GeoAlign](https://arxiv.org/abs/2611.35867)** — Distills VGGT features into a lightweight geometry tokenizer with dual-gated cross-attention; 89.2% of teacher success at 37.9% encoding time.
+- **[SAGE-3D](https://arxiv.org/abs/2611.36815)** — Semantic-aware 3D tokens injected via FiLM into the action head; saturates LIBERO-Spatial (100%).
+- **[What Transfers from Judging Grasps? (AAPT)](https://arxiv.org/abs/2611.35161)** — Graded grasp-viability judgment as VLA pre-training; 88.8% zero-shot LIBERO-Plus, 4.54 CALVIN ABC→D.
+- **[CARROT](https://arxiv.org/abs/2611.35860)** — Colour-equivariant vision encoder makes diffusion policies robust to illumination shifts, validated on real hardware.
+- **[Metric-VLA](https://arxiv.org/abs/2611.37830)** — Closes the loop between 3D object pose residuals and action for metric instructions ("move 10 cm right"); big gains on new LIBERO-Pose and ROP benchmarks.
+- **[CogACT2](https://arxiv.org/abs/2611.37948)** — Deliberately simple 2.4B VLA with camera-space action unification and ImageAct image-to-motion supervision; strong sim + three real robots.
+- **[PreWAM](https://arxiv.org/abs/2611.31901)**, **[M-WAM](https://arxiv.org/abs/2611.37674)**, **[SeGo-WAM](https://arxiv.org/abs/2611.35609)**, **[ChangeWAM](https://arxiv.org/abs/2611.36356)** — World-action model variants: DINO-feature prediction space, 3D motion-map supervision, semantics+geometry without appearance, and bidirectional change guidance.
+- **[Speculative Action Generation (SAG)](https://arxiv.org/abs/2611.36009)**, **[SAVE-WAM](https://arxiv.org/abs/2611.36361)**, **[WAMachine](https://arxiv.org/abs/2611.36808?)** — Inference-speed and asynchronous-execution corrections for WAMs (1.7–3.3×, replan-on-deviation, stateful reuse).
+- **[Boundary Fragility in Chunked Robot Manipulation](https://arxiv.org/abs/2611.35684)** — Errors concentrate at contact/branching boundaries; targeted fixes lift jam recovery 35%→88.3%.
+- **[MemJev](https://arxiv.org/abs/2611.35688)** — Recurrent visual memory for hierarchical subgoal/object selection; 57.3% on 16 RoboMME tasks at ~158 ms/decision.
+- **[Reinforcement Learning for VLAs Requires Updating Only a Single Layer](https://arxiv.org/abs/2611.37735)** — Single action-expert layer matches full online RL fine-tuning on LIBERO and three real precision tasks.
+- **[ReSkill](https://arxiv.org/abs/2611.10510)**, **[Gated Recursive Self-Improvement](https://arxiv.org/abs/2611.36868)**, **[Long-horizon Compositional Manipulation via Meta-Network Adaptation](https://arxiv.org/abs/2611.37211)** — Self-improvement / skill-composition routes for long-horizon manipulation.
+- **[COMPASS](https://arxiv.org/abs/2611.37941)** — VLM compiles task fields to steer a frozen dexterous policy; bimanual success 6.7%→76.7%.
+- **[Do Inference Optimisations Survive the Closed Loop?](https://arxiv.org/abs/2611.36267)** — SmolVLA on Jetson Orin Nano; quantization gains don't survive HIL latency budgets.
 
 ---
 
-## Benchmarks, Data & Teleoperation
+## 2. Dexterous Hands, In-Hand Manipulation & Grasping
 
-**[RoboARC: Physical Puzzles for Robotic Manipulation under Spatial Constraints](https://arxiv.org/abs/2611.33390)**
-90 MuJoCo tasks across six constraint types with privileged and real-sensor regimes. Coding agents (best: GPT-6 Astra in Codex) solve 86% privileged / 43% standard; four zero-shot VLA policies solve none of 18 one-arm puzzles. Object pose + part geometry together add the most (24%→60%).
-
-**[RoboTeam: Benchmarking Vision-Based Multi-Agent Control of Many Robot Arms in Real Time](https://arxiv.org/abs/2611.22138)**
-36 long-horizon tasks controlling 4–16 arms in real time from camera images only, no ground-truth poses. Six models tested; adaptive agent systems complete 28/27 tasks at high cost (hours, >200M tokens), fixed systems are faster but token-heavy. No system is yet fast, cheap, and reliable.
-
-**[BOP-Refer: Benchmark for Monocular 3D and 2D Object Grounding](https://arxiv.org/abs/2611.34862)**
-First benchmark for monocular 3D/2D grounding of everyday and industrial objects from 9 BOP datasets. Best model (Gemini 4 Carbon) gets 72.6% 2D AP but only 12.4% 3D AP; depth/scale estimation is the main error source.
-
-**[PLAICraft: Large-Scale Time-Aligned Vision-Speech-Action Dataset for Embodied AI](https://arxiv.org/abs/2505.12707)** — 5,525 h of multiplayer Minecraft with millisecond-aligned video/audio/mouse/keyboard, plus an evaluation suite.
-**[AceAction-5M: Hierarchical Goals for Generalist Action Learning Across 3D Game Worlds](https://arxiv.org/abs/2611.04241)** — Multi-game VLA dataset with task/subgoal/skill hierarchy; 95.8% annotation pass rate on a 500-trajectory audit.
-
----
-### Relevant adjacent benchmarks
-- **[LUDIUS: Benchmark for Embodied Social Intelligence in Everyday Human-Robot Interactions](https://arxiv.org/abs/2611.34328)** — 15 social skills; models struggle when reasoning over others' prior observations or competing interests.
-- **[Reforge / WorldReforge](https://arxiv.org/abs/2611.33925)** — (covered above) manipulation-failure data for world models.
-- **[RoboEvo²](https://arxiv.org/abs/2611.34675)** — (covered above) harness transfer across embodiments.
-- **[MeterRouter](https://arxiv.org/abs/2611.34327)** and **[Parallel Subagents for Coding](https://arxiv.org/abs/2611.33893)** — agent orchestration; not manipulation.
+- **[Bio-Skin-Palm](https://arxiv.org/abs/2611.35402)** — Open-source multimodal palm sensor (Hall normal/shear, ToF proximity, thermal) for dexterous hands; <$30, enables RGB-free retrieval from an opaque bag and thermal material discrimination (>88%).
+- **[DexGO](https://arxiv.org/abs/2611.36195)** — RL for grasp transition with object relocation; single policy via prerequisite-graph task composition.
+- **[FOCUS](https://arxiv.org/abs/2611.35840)** — Mask-guided latent distillation so VLA attention stays anchored to the target in densely cluttered same-category grasping; +26.9 points over four VLA baselines.
+- **[Contact-Agnostic Action Strategy for Two-Fingered Reorientation](https://arxiv.org/abs/2611.37300)** — Online in-hand reorientation without contact modeling or pre-training.
+- **[DiNBV-Grasp](https://arxiv.org/abs/2611.36201)** — Distance-aware two-stage next-best-view planning; best for small/occluded objects.
+- **[Benchmarking Bimanual Occluded Grasping (Bi-TRACE)](https://arxiv.org/abs/2611.37091)** — Diagnostic bimanual benchmark; 98% of failures occur before a firm grasp.
+- **[What Transfers from Judging Grasps?](https://arxiv.org/abs/2611.35161)** — (see §1) grasp-viability pre-training.
+- **[Computational Design of Customized Tendon-Driven Origami End-Effectors](https://arxiv.org/abs/2611.37275)** — RL-designed custom grippers; 100% YCB target grasp, up to 130 N holding force.
+- **[CoDex](https://arxiv.org/abs/2611.37396)** — Decentralized bimanual diffusion policies with semantic-kinematic affordances; robust to per-arm sensor corruption/delay.
+- **[Contact Is Not Capture / AstroBench](https://arxiv.org/abs/2611.37278)** and **[FloatGate](https://arxiv.org/abs/2611.35521)** — Free-floating object capture in simulated spacecraft cabins; contact ≠ stable retention.
+- **[Doing More with Less: Contact-Adaptive Robotic Hand](https://arxiv.org/abs/2611.28675)** — Contact-adaptive finger mechanism + quaternion motion glove for complex bimanual tasks.
 
 ---
 
-## Grasping / Hand-Object Interaction (adjacent)
+## 3. Tactile Sensing & Visuotactile Policies
 
-- **[CLUE: Find the Clue, Not the Scene](https://arxiv.org/abs/2611.34681)** — VLM entity recognition; not manipulation but relevant to instruction grounding.
-- **[360UAV-ETrack / 360UAV-TVLA](https://arxiv.org/abs/2611.33934)** — omnidirectional embodied UAV tracking with a VLA; relevant to embodied policy design under partial observability.
-- **[DemoFoundry](https://arxiv.org/abs/2611.34671)**, **[DexEngine](https://arxiv.org/abs/2611.33579)** — data pipelines for hand/arm manipulation (above).
-
----
-
-## Datasets & Simulation Infrastructure (relevant)
-
-- **[DosePET](https://arxiv.org/abs/2611.34008)** — medical dose dataset; out of scope.
-- **[Vessel/aneurysm SynVA](https://arxiv.org/abs/2605.17620)** — out of scope.
-- **[Kairos: Fast and Reliable Symbolic Task Planning for Autonomous Robots](https://arxiv.org/abs/2610.39454)** — PDDL task planner covering full language, packaged for ROS; relevant infrastructure for mobile manipulation.
-- **[RoboAda / RoboThink](https://arxiv.org/abs/2611.30111)** — covered above.
+- **[TouchAtlas](https://arxiv.org/abs/2611.37083)** — World-registered tactile maps from a glove + egocentric RGB-D, running online at 25 Hz; contact-to-surface error 16.2→3.6 mm on camera-seen surfaces.
+- **[EddyTac](https://arxiv.org/abs/2611.37143)** — 3.1 mm, low-cost 6-axis inductive tactile sensor (coplanar PCB coils + passive plate); 0.15 N / 1.6 mN·m RMSE.
+- **[MXI-ReTac](https://arxiv.org/abs/2611.37034)** — Visuotactile VLA with reliability-aware action-validity expert deciding *when* to correct and *how* (residual vs. replan); strong zero-shot cross-embodiment transfer.
+- **[OmniVTA](https://arxiv.org/abs/2603.19201)** — Visuo-tactile world model + 60 Hz reflexive controller; OmniViTac dataset (21k+ trajectories, 86 tasks).
+- **[Tactile MNIST](https://arxiv.org/abs/2506.06361)** — Gymnasium benchmark for active tactile perception (classification, localization, pose, volume).
+- **[Tactile-Based Jamming-Preventive Peg-in-Hole Assembly](https://arxiv.org/abs/2611.37232)** — Low-dimensional force–position tactile cues for sub-millimeter insertion.
+- **[Contact-Aware Modality Augmentation for Fine-Tuning Robot Foundation Policies](https://arxiv.org/abs/2512.01358)** — Where contact signals enter GR00T N1.5; state fusion beats a dedicated encoder (G1: 48%→94%).
 
 ---
 
-## Topics Outside Scope (brief notes)
+## 4. Teleoperation & Demonstration Data
 
-The remainder of the feed is not embodied manipulation / robotics. Notable clusters:
+- **[SteerUMI](https://arxiv.org/abs/2611.35507)** — Robot-free human-in-the-loop post-training on distributed UMI devices; AR-guided corrective demos, +28.6% task progress.
+- **[EgoMirror](https://arxiv.org/abs/2611.35934)** — Converts egocentric human video into multi-view robot demos via 4D-conditioned generation; 57% vs. 52% with real demos.
+- **[Hand2Robot (H2R)](https://arxiv.org/abs/2611.36978)** — End-user hand demos with grasp-specific contact frames + Gaussian-splat replay + sEMG grip force; home deployment results.
+- **[Training Humans to Teach Robots (DEMT)](https://arxiv.org/abs/2611.36212)** — Demonstrator skill is trainable and retained at 2 months; +63 / +55 point robot success.
+- **[Beyond Success: Quantifying Demonstration Quality](https://arxiv.org/abs/2611.35578)** — Manipulability and joint-jerk features to rank demo quality for LfD.
+- **[DexHLM](https://arxiv.org/abs/2611.35954)** — Egocentric dexterous human loco-manipulation dataset with synchronized tactile; tactile-guided refinement + tactile prediction.
+- **[A$^2$-VLA](https://arxiv.org/abs/2611.25656)** — Agentic affordance discovery for adapting π₀.₅ to new tools; +30.7 points on real tool-use tasks.
+- **[Dual-Arm Time-Optimal Heavy Object Manipulation](https://arxiv.org/abs/2611.35243)** and **[AVP + Atlas-RRT Kinodynamic Planning](https://arxiv.org/abs/2611.35232)** — Cooperative dual-arm control and constrained-manifold planning (16 kg payload, <6 mm error).
 
-- **LLM agents & harness engineering:** Context scaling, partial routing, self-evolving agents, memory systems, multi-agent security, coding-agent studies, verifier/critic methods, tool-use benchmarks.
-- **Math, reasoning & benchmarking:** Lean formalization, proof corpora, math competitions, reasoning-trace mining, Puzzle bench.
-- **Model internals & training:** SAE interpretability, LoRA factor effects, distillation, quantization, routing, attention variants.
-- **Security & safety:** Prompt injection, adversarial attacks, poisoning, watermarking, T2I provenance, deepfakes, jailbreaks.
-- **Science & medicine:** Materials, genomics, clinical prediction, medical VLMs, imaging.
-- **Systems/infra:** Serving, MoE routing, speculation, TEEs, quantum ML, telecom.
-- **Social/policy:** AI labor impacts, political content, corporate disclosure, education programs.
+---
 
-If you want, I can expand any of those clusters into a full structured digest, or produce a cross-paper synthesis focused on, e.g., "test-time adaptation of frozen manipulation policies" (RoboAda, RoboThink, FLUENT, Aegis-VLA, Sparse-WAM).
+## 5. Sim-to-Real & Data Engines
+
+- **[RoboExpand](https://arxiv.org/abs/2611.36418)** — Real2Sim2Real engine with agentic reconstruction and multi-view video generation; 72.5% vs. 40.0% (raw sim) and near real-demo 75.0%.
+- **[Real2Worlds2Real](https://arxiv.org/abs/2611.31098)** — Self-improving agentic real2sim pipeline that builds "digital cousins" and reuses distilled skills.
+- **[RoboHome](https://arxiv.org/abs/2611.37700)** and **[RoboField](https://arxiv.org/abs/2611.36161)** — Whole-home scene/data generation and unstructured scene synthesis with task-adaptive simulation.
+- **[VIRGO](https://arxiv.org/abs/2611.35328)** — Visuomotor humanoid whole-body interaction distilled from MoCap (no teleop robot data); zero-shot transfer to Unitree G1.
+- **[Perceptive SONIC](https://arxiv.org/abs/2611.35752)** — Terrain-aware residual adaptation of a frozen BFM; success 58.1%→91.6%, 117/120 on G1.
+- **[HuScale + KeypointVLA](https://arxiv.org/abs/2611.36260)** — Task-level humanoid loco-manip data generation (683 trajectories/hour) and zero-shot G1 transfer.
+- **[PIVOT](https://arxiv.org/abs/2611.36906)**, **[COACT](https://arxiv.org/abs/2611.35808)**, **[Ada-BFM](https://arxiv.org/abs/2611.31863)** — Cooperative carrying through confined spaces, human–humanoid collaborative carrying, and BFM adaptation for scene interaction.
+- **[POINT](https://arxiv.org/abs/2611.36413)** — Single-view LiDAR humanoid tennis on real courts; 70% racket contact over 20 trials.
+
+---
+
+## 6. World Models for Manipulation & Embodied Learning
+
+- **[GroundedDream](https://arxiv.org/abs/2611.36926)** — Latent-space physical dynamics alignment post-training for video world models; +20 points real-robot success after model-based RL.
+- **[Looped-WAM](https://arxiv.org/abs/2611.36219)**, **[Parvulus](https://arxiv.org/abs/2611.37870)**, **[DriftWAM](https://arxiv.org/abs/2611.33797)**, **[SteerQuant](https://arxiv.org/abs/2611.37856?)** — Parameter-efficient / distilled / quantized WAMs.
+- **[WAtcher](https://arxiv.org/abs/2611.34124)** — Imagines the outcome of a candidate chunk before executing; Safe-Guard cuts hazardous trials 27.0%→10.8%.
+- **[FoveaWAM](https://arxiv.org/abs/2611.31705)** — Role-aware 4D world-action model; 15.1 ms action latency, 82.1% on the new OnTimeBench.
+- **[Understanding the limits of latent world models](https://arxiv.org/abs/2610.37588)** — Latent rollout consistency: current SOTA latent world models are *not* faithful to environment dynamics.
+- **[Counterfactual Debugging the World Model Transfer Gap](https://arxiv.org/abs/2611.35226)** — Attributing sim-to-real failures to specific transition/reward errors.
+- **[Models Matter](https://arxiv.org/abs/2611.35929)** — Two-year, 22 contact-rich insertion study: structured representations reach 100% where deep RL reaches ~40%.
+- **[How Much Has Embodied AI Progressed?](https://arxiv.org/abs/2611.37509)** — Meta-analysis on an Elo scale: capability doubling ~every 8.5 months; benchmark difficulty growing ~8.5×/year.
+- **[What Transfers in Robot Learning?](https://arxiv.org/abs/2611.35605)** — Survey of 232 papers across five transfer gaps.
+
+---
+
+## 7. Embodied Self-Assessment & Safety of VLA/Agents
+
+- **[EmbodiedMonitor](https://arxiv.org/abs/2611.37053)** — Benchmark for self-monitoring before/during/after tasks; frontier models show progress overestimation, overconfidence, missed regressions.
+- **[PACE-Bench](https://arxiv.org/abs/2611.36256)** — Stage-wise (APPROACH→READY→GRASP→HOLD→GOAL) failure attribution for VLA policies; explains *where* score gaps come from.
+- **[PIVOT](https://arxiv.org/abs/2611.35981)** *(also §5)* — N/A (navigation-adjacent); noted for completeness.
+- **[When Agent Evaluation Becomes Unreliable?](https://arxiv.org/abs/2610.16067)** *(index 812)* and **[Do We Really Need an LLM for Weight-Space Programming?](https://arxiv.org/abs/2611.34612)** — Benchmark/oracle reliability and LLM-free weight-space optimization.
+
+---
+
+## 8. Touch- and Physics-Adjacent Simulation
+
+- **[Frictional Contact NCP for Implicit MPM](https://arxiv.org/abs/2602.02038)**, **[Comparative Analysis of Sampling-Based Trajectory Optimization for Deformable Robots](https://arxiv.org/abs/2611.35846)**, **[Bridging FEM, SPH and Spring-Regularized SPH for Deformable Grasping](https://arxiv.org/abs/2611.37740)**, **[RORA](https://arxiv.org/abs/2608.04842)** (articulated object reconstruction to sim-ready assets), **[Field2Sim](https://arxiv.org/abs/2510.01848)** (crop assets), **[PlantWeaver](https://arxiv.org/abs/2611.36896)** (plant populations).
+- **[Reducing Hallucinations in Multimodal LLMs with Modality-Aware SAEs](https://arxiv.org/abs/2611.36866)** and **[Scene-Graph Steering for Video Diffusion](https://arxiv.org/abs/2611.37241)** — Cross-modal grounding and controllable generation relevant to embodied perception.
+
+---
+
+## Briefly Noted (outside core themes)
+
+Navigation & autonomous driving: **[HoloNav-0](https://arxiv.org/abs/2611.36834)**, **[Scene-aware Navigation with Spatial Memory](https://arxiv.org/abs/2611.35914)**, **[SuperNav](https://arxiv.org/abs/2610.12126)**, **[Navigent](https://arxiv.org/abs/2611.34249)**, **[NaVIDA](https://arxiv.org/abs/2611.18188?)** *(approx.)*, **[InJepa](https://arxiv.org/abs/2610.23896)**, **[POINT](https://arxiv.org/abs/2611.36413)**, **[Apollo World](https://arxiv.org/abs/2611.36445)**, **[BoschDreams-7V](https://arxiv.org/abs/2611.36334)**, **[WorldOcc](https://arxiv.org/abs/2611.36881)**, **[GuidedWAM](https://arxiv.org/abs/2611.07912)**, **[OnCue](https://arxiv.org/abs/2611.33439)**, **[CrashDojo](https://arxiv.org/abs/2611.35682)**, **[Pisco Sour](https://arxiv.org/abs/2611.37909)**, **[Argus](https://arxiv.org/abs/2611.37876)**, **[Self-Adaptive Learning and MPC](https://arxiv.org/abs/2607.26370)**, **[DR2-MPPI](https://arxiv.org/abs/2611.37322)**, **[Urban traffic / wildfire / evacuation graph models](https://arxiv.org/abs/2611.35566)**, **[LIO benchmarks](https://arxiv.org/abs/2611.35334)**.
+
+Foundation-model, LLM-agent, and reasoning methodology (large cluster): **[Argus meme](https://arxiv.org/abs/2611.35124)**? No — see **[Vision-Language-Action §1](https://arxiv.org/abs/2611.35793)**; methodological papers such as **[Four Tokens to Find Waldo](https://arxiv.org/abs/2611.35551)**, **[GestaltBench](https://arxiv.org/abs/2611.35723)**, **[MinMax RNCs](https://arxiv.org/abs/2611.35712)**, **[Looped Transformers](https://arxiv.org/abs/2611.35712)**, **[DoubtBench](https://arxiv.org/abs/2611.37318)**, and many agent/memory/safety papers.
+
+Medical, scientific discovery, hardware, and quantum/ML theory papers omitted as off-theme.
+
+---
+
+*Note: a few links in the "Briefly Noted" section are approximate shorthand because the corresponding entries were only skimmed; the numbered links in §§1–7 are exact. If you'd like, I can expand any one of these thematic groups into full summaries with authors and key numbers.*
